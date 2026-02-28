@@ -1,0 +1,1753 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Operation: Chatham — The Chatham House Rule</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    /* ─── 007 Color Variables ─────────────────────────────────────────────── */
+    :root {
+      --gold: #c9a84c;
+      --gold-light: #e8d48b;
+      --gold-dark: #9a7a2e;
+      --gold-glow: rgba(201, 168, 76, 0.3);
+      --silver: #b8c0cc;
+      --silver-dark: #8a94a6;
+      --red: #c62828;
+      --red-light: #ef5350;
+      --red-glow: rgba(198, 40, 40, 0.4);
+      --black: #0a0a0a;
+      --black-warm: #0f0d0b;
+      --charcoal: #1a1a1e;
+      --charcoal-light: #242428;
+      --charcoal-lighter: #2e2e34;
+      --white: #f0ece4;
+      --white-pure: #ffffff;
+      --green-confirm: #4caf50;
+      --blue-intel: #42a5f5;
+    }
+
+    /* ─── Reset & Base ────────────────────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-snap-type: y mandatory;
+      overflow-y: scroll;
+    }
+
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      color: rgba(240,236,228,0.85);
+      background: var(--black);
+      line-height: 1.6;
+    }
+
+    /* ─── Slide Base ──────────────────────────────────────────────────────── */
+    .slide {
+      min-height: 100vh;
+      width: 100%;
+      scroll-snap-align: start;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 60px 80px;
+      position: relative;
+      overflow: hidden;
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    .slide.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .slide-inner {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    /* ─── Navigation Dots ─────────────────────────────────────────────────── */
+    #nav-dots {
+      position: fixed;
+      right: 24px;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 1000;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .nav-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: rgba(201,168,76,0.15);
+      cursor: pointer;
+      border: 2px solid transparent;
+      transition: all 0.25s ease;
+      display: block;
+      padding: 0;
+      appearance: none;
+      -webkit-appearance: none;
+      font-size: 0;
+    }
+
+    .nav-dot:hover { background: var(--gold-dark); }
+
+    .nav-dot.active {
+      background: var(--gold);
+      border-color: var(--white);
+      transform: scale(1.3);
+      box-shadow: 0 0 8px var(--gold-glow);
+    }
+
+    /* ─── Classified Stamp ────────────────────────────────────────────────── */
+    .classified-stamp {
+      display: inline-block;
+      border: 3px solid var(--red);
+      color: var(--red);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      padding: 6px 18px;
+      transform: rotate(-3deg);
+      opacity: 0.85;
+      margin-bottom: 20px;
+      position: relative;
+    }
+
+    .classified-stamp::before {
+      content: '';
+      position: absolute;
+      inset: -1px;
+      border: 1px solid var(--red);
+      opacity: 0.3;
+    }
+
+    /* ─── Section Label ───────────────────────────────────────────────────── */
+    .section-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 12px;
+    }
+
+    .section-label.silver { color: var(--silver); }
+    .section-label.red { color: var(--red-light); }
+
+    /* ─── Typography ──────────────────────────────────────────────────────── */
+    h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(36px, 5vw, 72px);
+      font-weight: 900;
+      line-height: 1.05;
+      letter-spacing: -0.02em;
+    }
+
+    h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(26px, 3.5vw, 46px);
+      font-weight: 800;
+      line-height: 1.15;
+      letter-spacing: -0.01em;
+    }
+
+    h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(18px, 2.5vw, 28px);
+      font-weight: 700;
+      line-height: 1.25;
+    }
+
+    h4 {
+      font-family: 'Inter', sans-serif;
+      font-size: 16px;
+      font-weight: 700;
+    }
+
+    p { font-size: 15px; line-height: 1.7; }
+
+    /* ─── Slide Header ────────────────────────────────────────────────────── */
+    .slide-header { margin-bottom: 40px; }
+    .slide-header h2 { color: var(--white); }
+    .slide-header .slide-subtitle {
+      font-size: 15px;
+      color: rgba(240,236,228,0.5);
+      margin-top: 8px;
+      max-width: 680px;
+    }
+
+    /* ─── Gun Barrel Logo ─────────────────────────────────────────────────── */
+    .gun-barrel {
+      width: 90px;
+      height: 90px;
+      border-radius: 50%;
+      border: 3px solid var(--gold);
+      position: relative;
+      margin-bottom: 32px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 20px var(--gold-glow), inset 0 0 20px rgba(201,168,76,0.1);
+    }
+
+    .gun-barrel::before {
+      content: '';
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      border: 1px solid rgba(201,168,76,0.2);
+      transform: scale(1.3);
+    }
+
+    .gun-barrel::after {
+      content: '';
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      border: 1px solid rgba(201,168,76,0.1);
+      transform: scale(1.6);
+    }
+
+    .gun-barrel .crosshair {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+    }
+
+    .gun-barrel .crosshair::before {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 5px;
+      right: 5px;
+      height: 1px;
+      background: var(--gold);
+      opacity: 0.4;
+    }
+
+    .gun-barrel .crosshair::after {
+      content: '';
+      position: absolute;
+      left: 50%;
+      top: 5px;
+      bottom: 5px;
+      width: 1px;
+      background: var(--gold);
+      opacity: 0.4;
+    }
+
+    .gun-barrel .inner-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--gold);
+      z-index: 1;
+      box-shadow: 0 0 12px var(--gold-glow);
+    }
+
+    .gun-barrel.small {
+      width: 60px;
+      height: 60px;
+      margin-bottom: 20px;
+    }
+
+    .gun-barrel.small .inner-dot {
+      width: 8px;
+      height: 8px;
+    }
+
+    /* ─── Cards ───────────────────────────────────────────────────────────── */
+    .card {
+      background: rgba(240,236,228,0.04);
+      border-left: 4px solid var(--gold);
+      border-radius: 0 10px 10px 0;
+      padding: 28px 28px 28px 24px;
+      box-shadow: 0 2px 16px rgba(0,0,0,0.4);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s;
+    }
+
+    .card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 24px rgba(0,0,0,0.5);
+      border-color: var(--gold-light);
+    }
+
+    .card h4 { color: var(--white); margin-bottom: 8px; }
+    .card p { color: rgba(240,236,228,0.65); font-size: 14px; line-height: 1.65; }
+
+    .card.red-border { border-left-color: var(--red); }
+    .card.red-border:hover { border-color: var(--red-light); }
+
+    .card.silver-border { border-left-color: var(--silver-dark); }
+    .card.silver-border:hover { border-color: var(--silver); }
+
+    /* ─── Dossier Card ────────────────────────────────────────────────────── */
+    .dossier {
+      background: rgba(240,236,228,0.03);
+      border: 1px solid rgba(201,168,76,0.15);
+      border-radius: 12px;
+      padding: 32px 28px;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+    }
+
+    .dossier:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 28px rgba(0,0,0,0.4);
+      border-color: rgba(201,168,76,0.3);
+    }
+
+    .dossier::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--gold), var(--gold-dark), transparent);
+    }
+
+    .dossier h3 { color: var(--white); margin-bottom: 10px; }
+    .dossier p { font-size: 14px; color: rgba(240,236,228,0.65); line-height: 1.65; }
+
+    .dossier-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 14px;
+      display: block;
+    }
+
+    /* ─── Blockquote / Intel ──────────────────────────────────────────────── */
+    .intel-quote {
+      background: rgba(201,168,76,0.06);
+      border-left: 3px solid var(--gold);
+      border-radius: 0 10px 10px 0;
+      padding: 24px 28px;
+      margin: 28px 0;
+    }
+
+    .intel-quote p {
+      font-family: 'Playfair Display', serif;
+      font-size: 18px;
+      font-weight: 400;
+      font-style: italic;
+      color: rgba(240,236,228,0.85);
+      line-height: 1.7;
+    }
+
+    .intel-quote .attribution {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--gold-dark);
+      margin-top: 12px;
+      display: block;
+      font-style: normal;
+      letter-spacing: 0.08em;
+    }
+
+    /* ─── Grid helpers ────────────────────────────────────────────────────── */
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+    .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 24px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+
+    /* ─── Divider Rule ────────────────────────────────────────────────────── */
+    .rule {
+      width: 60px;
+      height: 2px;
+      background: var(--gold);
+      border-radius: 2px;
+      margin: 16px 0 28px;
+      box-shadow: 0 0 8px var(--gold-glow);
+    }
+
+    .rule.centered { margin-left: auto; margin-right: auto; }
+    .rule.red { background: var(--red); box-shadow: 0 0 8px var(--red-glow); }
+    .rule.wide { width: 100px; }
+
+    /* ─── Status Badge ────────────────────────────────────────────────────── */
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      padding: 5px 14px;
+      border-radius: 20px;
+      border: 1px solid;
+    }
+
+    .status-badge.green {
+      color: var(--green-confirm);
+      border-color: rgba(76,175,80,0.3);
+      background: rgba(76,175,80,0.08);
+    }
+
+    .status-badge.red {
+      color: var(--red-light);
+      border-color: rgba(198,40,40,0.3);
+      background: rgba(198,40,40,0.08);
+    }
+
+    .status-badge.gold {
+      color: var(--gold);
+      border-color: rgba(201,168,76,0.3);
+      background: rgba(201,168,76,0.08);
+    }
+
+    .status-badge .dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: currentColor;
+    }
+
+    /* ─── Comparison Table ─────────────────────────────────────────────────── */
+    .comparison-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0;
+      border: 1px solid rgba(201,168,76,0.15);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+
+    .comparison-col {
+      padding: 28px 24px;
+    }
+
+    .comparison-col.myth {
+      background: rgba(198,40,40,0.06);
+      border-right: 1px solid rgba(201,168,76,0.15);
+    }
+
+    .comparison-col.reality {
+      background: rgba(76,175,80,0.04);
+    }
+
+    .comparison-col h4 {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+
+    .comparison-col.myth h4 { color: var(--red-light); }
+    .comparison-col.reality h4 { color: var(--green-confirm); }
+
+    .comparison-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .comparison-item .icon {
+      font-size: 14px;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .comparison-item p {
+      font-size: 13px;
+      color: rgba(240,236,228,0.7);
+      line-height: 1.6;
+    }
+
+    /* ─── Timeline ────────────────────────────────────────────────────────── */
+    .timeline {
+      position: relative;
+      padding-left: 32px;
+    }
+
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 8px;
+      top: 8px;
+      bottom: 8px;
+      width: 2px;
+      background: linear-gradient(to bottom, var(--gold), var(--gold-dark), transparent);
+      border-radius: 2px;
+    }
+
+    .timeline-item {
+      position: relative;
+      margin-bottom: 20px;
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+      opacity: 0;
+      transform: translateX(-8px);
+      transition: opacity 0.4s ease, transform 0.4s ease;
+    }
+
+    .timeline-item.ti-visible {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    .timeline-dot {
+      position: absolute;
+      left: -28px;
+      top: 6px;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--gold);
+      border: 2px solid rgba(240,236,228,0.15);
+      flex-shrink: 0;
+      box-shadow: 0 0 6px var(--gold-glow);
+    }
+
+    .timeline-year {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--gold);
+      letter-spacing: 0.05em;
+      min-width: 52px;
+      padding-top: 2px;
+    }
+
+    .timeline-text strong { display: block; font-size: 14px; font-weight: 700; color: var(--white); }
+    .timeline-text span { font-size: 13px; color: rgba(240,236,228,0.6); }
+
+    /* ─── Protocol Steps ──────────────────────────────────────────────────── */
+    .protocol-step {
+      display: flex;
+      gap: 20px;
+      align-items: flex-start;
+      padding: 20px 0;
+      border-bottom: 1px solid rgba(201,168,76,0.08);
+    }
+
+    .protocol-step:last-child { border-bottom: none; }
+
+    .step-number {
+      font-family: 'Playfair Display', serif;
+      font-size: 32px;
+      font-weight: 900;
+      color: var(--gold);
+      line-height: 1;
+      min-width: 40px;
+      text-align: center;
+      opacity: 0.7;
+    }
+
+    .step-content h4 { color: var(--white); margin-bottom: 6px; }
+    .step-content p { font-size: 14px; color: rgba(240,236,228,0.6); line-height: 1.65; }
+
+    /* ─── Scenario Cards ──────────────────────────────────────────────────── */
+    .scenario {
+      background: rgba(240,236,228,0.03);
+      border: 1px solid rgba(201,168,76,0.12);
+      border-radius: 12px;
+      padding: 24px;
+      transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+    }
+
+    .scenario:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(0,0,0,0.4);
+      border-color: rgba(201,168,76,0.25);
+    }
+
+    .scenario-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+
+    .scenario h4 {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+
+    .scenario .quote {
+      font-family: 'Playfair Display', serif;
+      font-size: 15px;
+      font-style: italic;
+      color: rgba(240,236,228,0.8);
+      line-height: 1.6;
+      margin-bottom: 10px;
+    }
+
+    .scenario .verdict {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+    }
+
+    .scenario .verdict.allowed { color: var(--green-confirm); }
+    .scenario .verdict.violation { color: var(--red-light); }
+
+    /* ─── Scan Lines Overlay ──────────────────────────────────────────────── */
+    .scanlines::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: repeating-linear-gradient(
+        0deg,
+        transparent,
+        transparent 2px,
+        rgba(0,0,0,0.03) 2px,
+        rgba(0,0,0,0.03) 4px
+      );
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .scanlines .slide-inner { position: relative; z-index: 1; }
+
+    /* ─── SLIDE 1: COVER ──────────────────────────────────────────────────── */
+    #slide-1 {
+      background: radial-gradient(ellipse at 30% 50%, rgba(201,168,76,0.06) 0%, transparent 60%),
+                  radial-gradient(ellipse at 70% 20%, rgba(201,168,76,0.04) 0%, transparent 50%),
+                  linear-gradient(135deg, var(--black) 0%, var(--charcoal) 50%, var(--black-warm) 100%);
+      color: var(--white);
+      align-items: flex-start;
+    }
+
+    #slide-1 .accent-ring {
+      position: absolute;
+      border-radius: 50%;
+      border: 1px solid rgba(201,168,76,0.08);
+      pointer-events: none;
+    }
+
+    #slide-1 .r1 { width: 700px; height: 700px; top: -250px; right: -200px; }
+    #slide-1 .r2 { width: 500px; height: 500px; top: -150px; right: -100px; border-color: rgba(201,168,76,0.05); }
+    #slide-1 .r3 { width: 400px; height: 400px; bottom: -150px; left: -100px; border-color: rgba(201,168,76,0.06); }
+
+    #slide-1 h1 { color: var(--white); max-width: 800px; }
+    #slide-1 h1 .gold { color: var(--gold); }
+
+    #slide-1 .cover-rule {
+      width: 72px;
+      height: 3px;
+      background: linear-gradient(90deg, var(--gold), transparent);
+      border-radius: 2px;
+      margin: 24px 0;
+    }
+
+    #slide-1 .cover-subtitle {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(18px, 2.5vw, 28px);
+      font-weight: 300;
+      color: var(--gold-light);
+      margin-bottom: 8px;
+      letter-spacing: 0.02em;
+      font-style: italic;
+    }
+
+    #slide-1 .cover-tagline {
+      font-size: clamp(14px, 1.8vw, 18px);
+      font-weight: 400;
+      color: rgba(240,236,228,0.55);
+      max-width: 580px;
+      line-height: 1.7;
+      margin-bottom: 40px;
+    }
+
+    #slide-1 .cover-cta {
+      display: inline-block;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--gold);
+      border: 1px solid rgba(201,168,76,0.3);
+      border-radius: 24px;
+      padding: 10px 24px;
+      text-decoration: none;
+      transition: all 0.2s;
+    }
+
+    #slide-1 .cover-cta:hover {
+      background: rgba(201,168,76,0.1);
+      border-color: var(--gold);
+      color: var(--gold-light);
+    }
+
+    /* ─── SLIDE 2: THE RULE ───────────────────────────────────────────────── */
+    #slide-2 {
+      background: radial-gradient(ellipse at 50% 50%, rgba(201,168,76,0.04) 0%, transparent 60%),
+                  linear-gradient(160deg, var(--black) 0%, var(--charcoal) 50%, var(--black-warm) 100%);
+    }
+
+    .the-rule-box {
+      background: rgba(201,168,76,0.04);
+      border: 1px solid rgba(201,168,76,0.2);
+      border-radius: 16px;
+      padding: 48px;
+      position: relative;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .the-rule-box::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+      border-radius: 16px 16px 0 0;
+    }
+
+    .the-rule-box .rule-text {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(18px, 2.5vw, 26px);
+      font-weight: 400;
+      color: var(--white);
+      line-height: 1.7;
+      text-align: center;
+    }
+
+    .the-rule-box .rule-text .highlight {
+      color: var(--gold);
+      font-weight: 600;
+    }
+
+    .rule-source {
+      text-align: center;
+      margin-top: 20px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      color: rgba(240,236,228,0.35);
+      letter-spacing: 0.08em;
+    }
+
+    /* ─── SLIDE-SPECIFIC BACKGROUNDS ──────────────────────────────────────── */
+    #slide-3 {
+      background: linear-gradient(160deg, var(--black) 0%, #0f1114 50%, var(--charcoal) 100%);
+    }
+
+    #slide-4 {
+      background: radial-gradient(ellipse at 20% 80%, rgba(201,168,76,0.03) 0%, transparent 50%),
+                  linear-gradient(160deg, var(--charcoal) 0%, var(--black) 50%, #0f1114 100%);
+    }
+
+    #slide-5 {
+      background: linear-gradient(160deg, var(--black) 0%, var(--charcoal) 60%, #0f1114 100%);
+    }
+
+    #slide-6 {
+      background: radial-gradient(ellipse at 70% 30%, rgba(198,40,40,0.04) 0%, transparent 50%),
+                  linear-gradient(160deg, #0f0d0b 0%, var(--charcoal) 50%, var(--black) 100%);
+    }
+
+    #slide-7 {
+      background: linear-gradient(160deg, var(--black) 0%, #0f1114 50%, var(--charcoal) 100%);
+    }
+
+    #slide-8 {
+      background: radial-gradient(ellipse at 50% 50%, rgba(76,175,80,0.03) 0%, transparent 50%),
+                  linear-gradient(160deg, var(--charcoal) 0%, var(--black) 50%, #0f1114 100%);
+    }
+
+    #slide-9 {
+      background: radial-gradient(ellipse at 30% 70%, rgba(201,168,76,0.04) 0%, transparent 50%),
+                  linear-gradient(160deg, var(--black) 0%, var(--charcoal) 50%, var(--black-warm) 100%);
+    }
+
+    #slide-10 {
+      background: linear-gradient(160deg, #0f0d0b 0%, var(--charcoal) 60%, var(--black) 100%);
+    }
+
+    #slide-11 {
+      background: radial-gradient(ellipse at 50% 40%, rgba(201,168,76,0.05) 0%, transparent 50%),
+                  linear-gradient(160deg, var(--black) 0%, #0f1114 50%, var(--charcoal) 100%);
+    }
+
+    #slide-12 {
+      background: radial-gradient(ellipse at 30% 50%, rgba(201,168,76,0.06) 0%, transparent 60%),
+                  linear-gradient(150deg, var(--black) 0%, var(--charcoal) 50%, var(--black-warm) 100%);
+      text-align: center;
+      align-items: center;
+    }
+
+    /* ─── Subtle Background Patterns ──────────────────────────────────────── */
+    #slide-3::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: repeating-linear-gradient(
+        -45deg,
+        transparent,
+        transparent 60px,
+        rgba(201,168,76,0.015) 60px,
+        rgba(201,168,76,0.015) 61px
+      );
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    #slide-3 .slide-inner { position: relative; z-index: 1; }
+
+    #slide-7::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        repeating-linear-gradient(120deg, transparent, transparent 80px, rgba(201,168,76,0.012) 80px, rgba(201,168,76,0.012) 81px),
+        repeating-linear-gradient(60deg, transparent, transparent 80px, rgba(201,168,76,0.012) 80px, rgba(201,168,76,0.012) 81px);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    #slide-7 .slide-inner { position: relative; z-index: 1; }
+
+    /* ─── Callout Box ─────────────────────────────────────────────────────── */
+    .callout-box {
+      background: rgba(201,168,76,0.05);
+      border: 1px solid rgba(201,168,76,0.15);
+      border-radius: 12px;
+      padding: 24px 28px;
+    }
+
+    .callout-box p {
+      font-size: 15px;
+      font-weight: 500;
+      line-height: 1.65;
+      color: rgba(240,236,228,0.8);
+    }
+
+    .callout-box strong { color: var(--gold); }
+
+    /* ─── Closing Slide ───────────────────────────────────────────────────── */
+    #slide-12 h2 {
+      color: var(--white);
+      max-width: 700px;
+      margin: 0 auto 16px;
+    }
+
+    .closing-tagline {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(14px, 1.8vw, 18px);
+      font-weight: 400;
+      font-style: italic;
+      color: rgba(240,236,228,0.55);
+      max-width: 560px;
+      margin: 0 auto 40px;
+      line-height: 1.7;
+    }
+
+    .closing-cta {
+      display: inline-block;
+      background: var(--gold);
+      color: var(--black);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 16px 40px;
+      border-radius: 50px;
+      text-decoration: none;
+      transition: background 0.2s, transform 0.2s, box-shadow 0.2s;
+      box-shadow: 0 4px 20px var(--gold-glow);
+      margin-bottom: 24px;
+    }
+
+    .closing-cta:hover {
+      background: var(--gold-light);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 28px var(--gold-glow);
+    }
+
+    .footer-wordmark {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: rgba(240,236,228,0.2);
+    }
+
+    /* ─── Animated background particles ───────────────────────────────────── */
+    #particles-canvas {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .slide { z-index: 1; }
+    #nav-dots { z-index: 1000; }
+
+    /* ─── Responsive: Tablet ─────────────────────────────────────────────── */
+    @media (max-width: 900px) {
+      html { scroll-snap-type: y proximity; }
+      .slide {
+        padding: 48px 32px;
+        min-height: auto;
+        padding-top: 60px;
+        padding-bottom: 60px;
+      }
+      .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr 1fr; }
+      #nav-dots { display: none; }
+      .comparison-grid { grid-template-columns: 1fr; }
+      .comparison-col.myth { border-right: none; border-bottom: 1px solid rgba(201,168,76,0.15); }
+      .the-rule-box { padding: 32px 24px; }
+
+      /* Override inline grid on slide-3 */
+      #slide-3 .slide-inner > div[style] {
+        display: grid !important;
+        grid-template-columns: 1fr !important;
+        gap: 28px !important;
+      }
+    }
+
+    /* ─── Responsive: Mobile ─────────────────────────────────────────────── */
+    @media (max-width: 600px) {
+      html { scroll-snap-type: none; }
+      .slide { padding: 40px 20px; min-height: auto; }
+      h1 { font-size: clamp(28px, 8vw, 48px); }
+      h2 { font-size: clamp(22px, 6vw, 34px); }
+      h3 { font-size: clamp(16px, 4.5vw, 24px); }
+      .slide-header { margin-bottom: 28px; }
+      .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
+      .card { padding: 20px 20px 20px 18px; }
+      .dossier { padding: 24px 20px; }
+      .intel-quote { padding: 20px 22px; }
+      .the-rule-box { padding: 24px 20px; }
+      .gun-barrel { width: 70px; height: 70px; margin-bottom: 24px; }
+      #slide-1 .accent-ring { display: none; }
+      .classified-stamp { font-size: 10px; padding: 5px 14px; }
+      .comparison-grid { grid-template-columns: 1fr; }
+      .comparison-col.myth { border-right: none; border-bottom: 1px solid rgba(201,168,76,0.15); }
+      .closing-cta { padding: 14px 32px; font-size: 12px; }
+    }
+
+    /* ─── Accessibility ──────────────────────────────────────────────────── */
+    :focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+    .nav-dot:focus-visible { outline: 2px solid var(--gold-light); outline-offset: 3px; background: var(--gold-dark); }
+    .closing-cta:focus-visible { outline: 2px solid var(--gold-light); outline-offset: 4px; }
+    a:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+
+    .skip-link {
+      position: absolute;
+      top: -100px;
+      left: 16px;
+      background: var(--gold);
+      color: var(--black);
+      padding: 8px 16px;
+      border-radius: 4px;
+      font-size: 13px;
+      font-weight: 600;
+      z-index: 2000;
+      text-decoration: none;
+      transition: top 0.15s;
+    }
+
+    .skip-link:focus { top: 16px; }
+
+    /* ─── Print Stylesheet ───────────────────────────────────────────────── */
+    @page { size: landscape; margin: 0; }
+
+    @media print {
+      html { scroll-snap-type: none; overflow: visible; }
+      body { font-size: 11pt; line-height: 1.4; }
+      #particles-canvas { display: none !important; }
+      .slide {
+        width: 100vw; height: 100vh; min-height: auto;
+        scroll-snap-align: none;
+        opacity: 1 !important; transform: none !important;
+        page-break-after: always; page-break-inside: avoid;
+        padding: 32px 40px; overflow: hidden;
+      }
+      .slide:last-child { page-break-after: auto; }
+      #nav-dots, .skip-link { display: none !important; }
+      .slide { background: #f5f3ee !important; color: #1a1a1e !important; }
+      .slide h1, .slide h2, .slide h3, .slide h4 { color: #0a0a0a !important; }
+      .slide p, .slide li, .slide span { color: #3f3f3f !important; }
+      .section-label { color: #9a7a2e !important; }
+      .classified-stamp { border-color: #c62828 !important; color: #c62828 !important; }
+      .card, .dossier, .scenario, .callout-box, .the-rule-box { background: #ffffff !important; border-color: #e2e8f0 !important; }
+      .rule { background: #9a7a2e !important; box-shadow: none !important; }
+      .gun-barrel { border-color: #9a7a2e !important; box-shadow: none !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <a href="#slide-1" class="skip-link">Skip to content</a>
+
+  <!-- ─── Particle Canvas ──────────────────────────────────────────────── -->
+  <canvas id="particles-canvas"></canvas>
+
+  <!-- ─── Navigation Dots ──────────────────────────────────────────────── -->
+  <nav id="nav-dots" aria-label="Slide navigation">
+    <button class="nav-dot active" data-target="0" aria-label="Cover" title="Cover"></button>
+    <button class="nav-dot" data-target="1" aria-label="The Rule" title="The Rule"></button>
+    <button class="nav-dot" data-target="2" aria-label="Origin" title="Origin"></button>
+    <button class="nav-dot" data-target="3" aria-label="How It Works" title="How It Works"></button>
+    <button class="nav-dot" data-target="4" aria-label="Myth vs Reality" title="Myth vs Reality"></button>
+    <button class="nav-dot" data-target="5" aria-label="Misconceptions" title="Misconceptions"></button>
+    <button class="nav-dot" data-target="6" aria-label="Benefits" title="Benefits"></button>
+    <button class="nav-dot" data-target="7" aria-label="Risks" title="Risks"></button>
+    <button class="nav-dot" data-target="8" aria-label="Field Test" title="Field Test"></button>
+    <button class="nav-dot" data-target="9" aria-label="Deployment" title="Deployment"></button>
+    <button class="nav-dot" data-target="10" aria-label="Alternatives" title="Alternatives"></button>
+    <button class="nav-dot" data-target="11" aria-label="Closing" title="Closing"></button>
+  </nav>
+
+  <!-- ═══════════════════════════════════════════════════════════════════════
+       SLIDE 1: COVER
+  ═══════════════════════════════════════════════════════════════════════ -->
+  <section class="slide" id="slide-1" data-index="0" role="region" aria-label="Cover">
+    <div class="accent-ring r1"></div>
+    <div class="accent-ring r2"></div>
+    <div class="accent-ring r3"></div>
+    <div class="slide-inner">
+      <div class="gun-barrel">
+        <div class="crosshair"></div>
+        <div class="inner-dot"></div>
+      </div>
+      <div class="classified-stamp">Top Secret // Eyes Only</div>
+      <div class="section-label">Victory Square Partners</div>
+      <h1>Operation:<br><span class="gold">Chatham</span></h1>
+      <div class="cover-rule"></div>
+      <p class="cover-subtitle">The Chatham House Rule</p>
+      <p class="cover-tagline">
+        Share what was said. Protect who said it. The protocol that unlocks the most dangerous thing in any room: honesty.
+      </p>
+      <a href="#slide-2" class="cover-cta" onclick="document.getElementById('slide-2').scrollIntoView({behavior:'smooth'});return false;">Begin Briefing &nbsp;&rarr;</a>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════════════════════
+       SLIDE 2: THE RULE
+  ═══════════════════════════════════════════════════════════════════════ -->
+  <section class="slide scanlines" id="slide-2" data-index="1">
+    <div class="slide-inner" style="display:flex;flex-direction:column;align-items:center;text-align:center;">
+      <div class="section-label">The Protocol</div>
+      <h2 style="color:var(--white);max-width:700px;margin-bottom:8px;">The Chatham House Rule</h2>
+      <div class="rule centered wide"></div>
+      <div class="the-rule-box">
+        <p class="rule-text">
+          "When a meeting, or part thereof, is held under the Chatham House Rule, <span class="highlight">participants are free to use the information received</span>, but <span class="highlight">neither the identity nor the affiliation</span> of the speaker(s), nor that of any other participant, <span class="highlight">may be revealed</span>."
+        </p>
+        <p class="rule-source">Chatham House &mdash; The Royal Institute of International Affairs, London &mdash; Est. 1927</p>
+      </div>
+      <div class="intel-quote" style="max-width:700px;margin-top:32px;">
+        <p>In espionage, the value of intelligence is directly proportional to the protection of its source. The Chatham House Rule applies this same principle to every room it governs.</p>
+        <span class="attribution">&mdash; Operational Doctrine</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════════════════════
+       SLIDE 3: ORIGIN STORY
+  ═══════════════════════════════════════════════════════════════════════ -->
+  <section class="slide" id="slide-3" data-index="2">
+    <div class="slide-inner">
+      <div class="slide-header">
+        <div class="section-label">Mission File // Origins</div>
+        <h2 style="color:var(--white);">Born in the Shadows of Diplomacy</h2>
+        <p class="slide-subtitle">1927. London. A world still haunted by one war and sleepwalking toward another. The room needed a new kind of protection.</p>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start;">
+        <div class="timeline" id="timeline-container">
+          <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-year">1920</div>
+            <div class="timeline-text">
+              <strong>Chatham House Founded</strong>
+              <span>The Royal Institute of International Affairs is established at 10 St James's Square, London. A place for the powerful to think aloud.</span>
+            </div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-year">1927</div>
+            <div class="timeline-text">
+              <strong>The Rule Is Born</strong>
+              <span>To encourage candid discussion among diplomats, politicians, and military leaders, the Rule is introduced. Speak freely. Attribution stays in the room.</span>
+            </div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-year">1992</div>
+            <div class="timeline-text">
+              <strong>First Refinement</strong>
+              <span>The Rule is formalized and clarified to prevent misuse. The emphasis sharpens: information travels, identity does not.</span>
+            </div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-year">2002</div>
+            <div class="timeline-text">
+              <strong>Modern Codification</strong>
+              <span>Updated to its current precise wording. Now used globally by boardrooms, intelligence circles, policy summits, and executive retreats.</span>
+            </div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-year">Today</div>
+            <div class="timeline-text">
+              <strong>Standard Operating Procedure</strong>
+              <span>From Davos to Silicon Valley, the Rule governs conversations where the stakes demand honesty and discretion equally.</span>
+            </div>
+          </div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:20px;">
+          <div class="callout-box">
+            <p><strong>10 St James's Square, London.</strong> The physical location of Chatham House. For nearly a century, this address has been where the world's most sensitive conversations happen under one simple guarantee: your words may travel, but your name will not.</p>
+          </div>
+          <div class="card" style="border-left-color:var(--gold-dark);">
+            <h4>Why 1927 Matters</h4>
+            <p>The interwar period demanded a new kind of discourse. Diplomats, military leaders, and industrialists needed to speak with brutal honesty about emerging threats. The Rule made that possible by removing the weapon of attribution from the conversation.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════════════════════
+       SLIDE 4: HOW IT WORKS
+  ═══════════════════════════════════════════════════════════════════════ -->
+  <section class="slide" id="slide-4" data-index="3">
+    <div class="slide-inner">
+      <div class="slide-header">
+        <div class="section-label">Operational Mechanics</div>
+        <h2 style="color:var(--white);">Three Words: Share. Protect. Deploy.</h2>
+        <p class="slide-subtitle">The Rule is elegant in its simplicity. That simplicity is its power.</p>
+      </div>
+      <div class="grid-3" style="margin-bottom:32px;">
+        <div class="dossier">
+          <div class="dossier-label">Protocol Alpha</div>
+          <h3>Share the Intel</h3>
+          <div class="rule" style="margin:12px 0 16px;"></div>
+          <p>You may freely use, discuss, publish, and act on any information shared during the meeting. The ideas belong to everyone in the room. Knowledge was meant to move.</p>
+        </div>
+        <div class="dossier">
+          <div class="dossier-label">Protocol Bravo</div>
+          <h3>Protect the Source</h3>
+          <div class="rule" style="margin:12px 0 16px;"></div>
+          <p>You may not reveal who said what. You may not reveal anyone's organizational affiliation. The speaker is invisible. The insight stands alone, judged on its merits.</p>
+        </div>
+        <div class="dossier">
+          <div class="dossier-label">Protocol Charlie</div>
+          <h3>Deploy with Integrity</h3>
+          <div class="rule" style="margin:12px 0 16px;"></div>
+          <p>Use the information responsibly. The Rule trusts you to deploy intelligence without weaponizing attribution. It is a gentleman's agreement enforced by honor, not law.</p>
+        </div>
+      </div>
+
+      <div class="protocol-step">
+        <div class="step-number">1</div>
+        <div class="step-content">
+          <h4>The host declares the Rule is in effect</h4>
+          <p>Before the sensitive portion of the meeting begins, the convener explicitly invokes the Chatham House Rule. All participants must understand and agree to its terms. No ambiguity.</p>
+        </div>
+      </div>
+      <div class="protocol-step">
+        <div class="step-number">2</div>
+        <div class="step-content">
+          <h4>Participants speak freely</h4>
+          <p>With attribution risk neutralized, speakers share candidly. Proprietary insights, unpopular opinions, early-stage ideas — the Rule creates a vault for thinking-in-progress.</p>
+        </div>
+      </div>
+      <div class="protocol-step">
+        <div class="step-number">3</div>
+        <div class="step-content">
+          <h4>Information exits. Identity does not.</h4>
+          <p>After the meeting, you may say "I heard that market conditions suggest X." You may never say "The CEO of Company Y told me that X."</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════════════════════
+       SLIDE 5: MYTH VS REALITY
+  ═══════════════════════════════════════════════════════════════════════ -->
+  <section class="slide" id="slide-5" data-index="4">
+    <div class="slide-inner">
+      <div class="slide-header">
+        <div class="section-label red">Intelligence Debrief</div>
+        <h2 style="color:var(--white);">What the Rule Is.<br>What It Is Not.</h2>
+        <p class="slide-subtitle">Most people who invoke the Rule misunderstand it. That misunderstanding is more dangerous than ignorance.</p>
+      </div>
+
+      <div class="comparison-grid" style="margin-bottom:28px;">
+        <div class="comparison-col myth">
+          <h4>Common Myths</h4>
+          <div class="comparison-item">
+            <div class="icon">&#10007;</div>
+            <p>"Everything said here is off the record and cannot be shared."</p>
+          </div>
+          <div class="comparison-item">
+            <div class="icon">&#10007;</div>
+            <p>"Chatham House Rule means total confidentiality."</p>
+          </div>
+          <div class="comparison-item">
+            <div class="icon">&#10007;</div>
+            <p>"You cannot discuss what happened at the meeting."</p>
+          </div>
+          <div class="comparison-item">
+            <div class="icon">&#10007;</div>
+            <p>"It covers the entire meeting from start to finish."</p>
+          </div>
+          <div class="comparison-item">
+            <div class="icon">&#10007;</div>
+            <p>"It's a legally binding agreement."</p>
+          </div>
+        </div>
+        <div class="comparison-col reality">
+          <h4>Operational Reality</h4>
+          <div class="comparison-item">
+            <div class="icon">&#10003;</div>
+            <p>You <strong>can</strong> share all information freely. You just can't attribute it.</p>
+          </div>
+          <div class="comparison-item">
+            <div class="icon">&#10003;</div>
+            <p>It protects <strong>identity</strong>, not content. The intel flows. The source is shielded.</p>
+          </div>
+          <div class="comparison-item">
+            <div class="icon">&#10003;</div>
+            <p>You <strong>should</strong> discuss what was said — that's the entire purpose of the Rule.</p>
+          </div>
+          <div class="comparison-item">
+            <div class="icon">&#10003;</div>
+            <p>It only applies to portions <strong>explicitly</strong> placed under the Rule.</p>
+          </div>
+          <div class="comparison-item">
+            <div class="icon">&#10003;</div>
+            <p>It's a <strong>trust protocol</strong>, not a contract. Enforcement is reputational.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="callout-box">
+        <p><strong>The critical distinction:</strong> "Off the record" means you cannot share the information at all. The Chatham House Rule means you can share everything — you just protect who said it. One is a gag order. The other is a liberation protocol.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════════════════════
+       SLIDE 6: COMMON MISCONCEPTIONS (DEEP DIVE)
+  ═══════════════════════════════════════════════════════════════════════ -->
+  <section class="slide" id="slide-6" data-index="5">
+    <div class="slide-inner">
+      <div class="slide-header">
+        <div class="section-label">Threat Assessment</div>
+        <h2 style="color:var(--white);">The Five Most Dangerous Misconceptions</h2>
+        <p class="slide-subtitle">Each one undermines the Rule's purpose. Each one is correctable. Know them cold.</p>
+      </div>
+      <div class="grid-2" style="margin-bottom:24px;">
+        <div class="card red-border">
+          <h4>1. "Chatham House Rules" (plural)</h4>
+          <p>There is exactly one Rule, not a set of rules. Saying "Chatham House Rules" signals you've never actually read it. Precision matters. It's "The Chatham House Rule." Singular. One protocol. One commitment.</p>
+        </div>
+        <div class="card red-border">
+          <h4>2. "Nothing leaves this room"</h4>
+          <p>The opposite is true. The Rule is specifically designed so that information <em>does</em> leave the room. Only identity stays behind. If nothing leaves, you've invoked confidentiality, not Chatham House.</p>
+        </div>
+        <div class="card red-border">
+          <h4>3. "It means we can speak freely without consequences"</h4>
+          <p>The Rule protects identity, not behavior. You are still accountable for the quality and accuracy of what you share. It removes fear of attribution, not responsibility for your words.</p>
+        </div>
+        <div class="card red-border">
+          <h4>4. "It guarantees a safe environment"</h4>
+          <p>The Rule is a disclosure protocol, not a behavioral code. It doesn't prevent toxic dynamics, power imbalances, or bad actors. A good convener pairs it with explicit ground rules for conduct.</p>
+        </div>
+      </div>
+      <div class="card red-border" style="max-width:600px;">
+        <h4>5. "It applies to everything discussed"</h4>
+        <p>The Rule only covers portions of the meeting <em>explicitly</em> placed under it. A host who says "This next session is under Chatham House" has not covered the lunch conversation or the hallway chat. Scope is everything.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════════════════════
+       SLIDE 7: BENEFITS
+  ═══════════════════════════════════════════════════════════════════════ -->
+  <section class="slide" id="slide-7" data-index="6">
+    <div class="slide-inner">
+      <div class="slide-header">
+        <div class="section-label">Strategic Advantages</div>
+        <h2 style="color:var(--white);">Why Operatives Deploy This Protocol</h2>
+        <p class="slide-subtitle">The Rule doesn't just protect. It <em>unlocks</em>. When attribution fear disappears, the quality of conversation transforms.</p>
+      </div>
+      <div class="grid-3" style="margin-bottom:28px;">
+        <div class="dossier">
+          <div class="dossier-label">Advantage 01</div>
+          <h3>Radical Candor</h3>
+          <p>People say what they actually think instead of what's politically safe. The Rule turns a meeting of diplomats into a room of honest operators. The truth emerges when the microphone is off but the notebook stays open.</p>
+        </div>
+        <div class="dossier">
+          <div class="dossier-label">Advantage 02</div>
+          <h3>Viewpoint Diversity</h3>
+          <p>Junior voices speak up. Minority opinions surface. Dissent becomes a feature, not a risk. The Rule equalizes the room by removing the hierarchy of attribution. Ideas compete on merit alone.</p>
+        </div>
+        <div class="dossier">
+          <div class="dossier-label">Advantage 03</div>
+          <h3>Accelerated Trust</h3>
+          <p>Trust normally takes months to build. The Rule compresses that timeline by establishing a shared commitment to discretion. Everyone in the room has agreed to the same terms. That agreement is the foundation.</p>
+        </div>
+      </div>
+      <div class="grid-2">
+        <div class="dossier">
+          <div class="dossier-label">Advantage 04</div>
+          <h3>Network Effects</h3>
+          <p>When participants know their identity is protected, they're more willing to share proprietary insights, early-stage thinking, and hard-won lessons. The quality of the room's collective intelligence rises exponentially.</p>
+        </div>
+        <div class="dossier">
+          <div class="dossier-label">Advantage 05</div>
+          <h3>Actionable Intelligence</h3>
+          <p>Because information <em>can</em> be shared (just not attributed), the insights generated under the Rule actually enter the bloodstream of organizations. This isn't a black box — it's a filter. The signal passes through. The source does not.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════════════════════
+       SLIDE 8: RISKS & LIMITATIONS
+  ═══════════════════════════════════════════════════════════════════════ -->
+  <section class="slide" id="slide-8" data-index="7">
+    <div class="slide-inner">
+      <div class="slide-header">
+        <div class="section-label red">Risk Assessment</div>
+        <h2 style="color:var(--white);">Every Protocol Has Vulnerabilities</h2>
+        <p class="slide-subtitle">The Rule is powerful but imperfect. An operative who doesn't understand its limitations is an operative who will misuse it.</p>
+      </div>
+      <div class="grid-2" style="margin-bottom:28px;">
+        <div class="card silver-border">
+          <h4>Accountability Shield</h4>
+          <p>Bad actors can hide behind the Rule to make claims they'd never make publicly. Without attribution, there's no mechanism to hold speakers accountable for misleading or manipulative statements.</p>
+        </div>
+        <div class="card silver-border">
+          <h4>Enforcement Gap</h4>
+          <p>The Rule has no legal teeth. Violations carry reputational consequences at best — and in many contexts, no consequences at all. Its power depends entirely on the integrity of every participant.</p>
+        </div>
+        <div class="card silver-border">
+          <h4>False Confidence</h4>
+          <p>Invoking the Rule does not automatically create trust. In rooms where power dynamics are extreme, the Rule may give a false sense of safety while the most vulnerable still self-censor.</p>
+        </div>
+        <div class="card silver-border">
+          <h4>Information Laundering</h4>
+          <p>The Rule can be exploited to "launder" statements — putting ideas into circulation without taking ownership. "I heard at a Chatham House event that..." becomes an untraceable attribution.</p>
+        </div>
+      </div>
+
+      <div class="callout-box" style="border-color:rgba(198,40,40,0.2);background:rgba(198,40,40,0.04);">
+        <p><strong>The Ethical Bottom Line:</strong> The Chatham House Rule requires <strong>high trust among all participants</strong>. It works in rooms where everyone has agreed to the same standard of honor. In rooms where that trust doesn't exist, invoking the Rule is performative at best, dangerous at worst.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════════════════════
+       SLIDE 9: FIELD TEST — SCENARIOS
+  ═══════════════════════════════════════════════════════════════════════ -->
+  <section class="slide" id="slide-9" data-index="8">
+    <div class="slide-inner">
+      <div class="slide-header">
+        <div class="section-label">Field Test // Scenarios</div>
+        <h2 style="color:var(--white);">Test Your Operational Knowledge</h2>
+        <p class="slide-subtitle">Can you identify the compliant action from the violation? Your cover depends on it.</p>
+      </div>
+      <div class="grid-2" style="margin-bottom:24px;">
+        <div class="scenario">
+          <div class="scenario-header">
+            <h4>Scenario Alpha</h4>
+            <span class="status-badge green"><span class="dot"></span>Compliant</span>
+          </div>
+          <p class="quote">"At a recent industry roundtable, there was strong consensus that AI regulation will accelerate in Q3."</p>
+          <p class="verdict allowed">PERMITTED &mdash; Information shared, no source identified.</p>
+        </div>
+        <div class="scenario">
+          <div class="scenario-header">
+            <h4>Scenario Bravo</h4>
+            <span class="status-badge red"><span class="dot"></span>Violation</span>
+          </div>
+          <p class="quote">"The CEO of Acme Corp told us their Q2 numbers are going to miss by 15%."</p>
+          <p class="verdict violation">VIOLATION &mdash; Speaker identity and affiliation revealed.</p>
+        </div>
+        <div class="scenario">
+          <div class="scenario-header">
+            <h4>Scenario Charlie</h4>
+            <span class="status-badge green"><span class="dot"></span>Compliant</span>
+          </div>
+          <p class="quote">"A senior executive from a Fortune 500 company suggested that supply chains will normalize by September."</p>
+          <p class="verdict violation">VIOLATION &mdash; "Senior executive from a Fortune 500" narrows identity too much. Even partial identification can breach the Rule.</p>
+        </div>
+        <div class="scenario">
+          <div class="scenario-header">
+            <h4>Scenario Delta</h4>
+            <span class="status-badge green"><span class="dot"></span>Compliant</span>
+          </div>
+          <p class="quote">"Multiple participants expressed concern about the talent pipeline for machine learning engineers."</p>
+          <p class="verdict allowed">PERMITTED &mdash; Aggregate sentiment, no identifiable source.</p>
+        </div>
+      </div>
+      <div class="callout-box">
+        <p><strong>The Litmus Test:</strong> Before sharing, ask yourself: <strong>"Could someone use what I'm about to say to identify who said this?"</strong> If the answer is yes — even indirectly, even partially — rephrase or stay silent.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════════════════════
+       SLIDE 10: DEPLOYMENT GUIDE
+  ═══════════════════════════════════════════════════════════════════════ -->
+  <section class="slide" id="slide-10" data-index="9">
+    <div class="slide-inner">
+      <div class="slide-header">
+        <div class="section-label">Deployment Protocol</div>
+        <h2 style="color:var(--white);">How to Invoke the Rule</h2>
+        <p class="slide-subtitle">Execution separates operators from amateurs. Here's the field manual.</p>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:36px;align-items:start;">
+        <div>
+          <div class="dossier-label" style="margin-bottom:12px;">Before the Meeting</div>
+          <div class="protocol-step">
+            <div class="step-number">1</div>
+            <div class="step-content">
+              <h4>State it explicitly</h4>
+              <p>"This session will be conducted under the Chatham House Rule." Say it clearly. Don't assume people know what it means.</p>
+            </div>
+          </div>
+          <div class="protocol-step">
+            <div class="step-number">2</div>
+            <div class="step-content">
+              <h4>Define the scope</h4>
+              <p>Which portions of the meeting does the Rule cover? All of it? Only the afternoon session? Lunch? Be precise. Ambiguity is the enemy.</p>
+            </div>
+          </div>
+          <div class="protocol-step">
+            <div class="step-number">3</div>
+            <div class="step-content">
+              <h4>Confirm understanding</h4>
+              <p>Ask the room: "Does everyone understand and agree to the Chatham House Rule for this session?" Verbal or visible confirmation.</p>
+            </div>
+          </div>
+        </div>
+        <div>
+          <div class="dossier-label" style="margin-bottom:12px;">During & After</div>
+          <div class="protocol-step">
+            <div class="step-number">4</div>
+            <div class="step-content">
+              <h4>Remind when needed</h4>
+              <p>If discussion drifts into particularly sensitive territory, a reminder is appropriate: "Just a reminder that we're under Chatham House."</p>
+            </div>
+          </div>
+          <div class="protocol-step">
+            <div class="step-number">5</div>
+            <div class="step-content">
+              <h4>Debrief with discretion</h4>
+              <p>When sharing insights afterward, strip all identifying details. Not just names — titles, company names, roles, even anecdotes that could narrow the field.</p>
+            </div>
+          </div>
+          <div class="protocol-step">
+            <div class="step-number">6</div>
+            <div class="step-content">
+              <h4>Address violations directly</h4>
+              <p>If someone breaches the Rule, address it immediately and privately. The Rule's value collapses the moment participants lose faith in its enforcement.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════════════════════
+       SLIDE 11: ALTERNATIVES
+  ═══════════════════════════════════════════════════════════════════════ -->
+  <section class="slide" id="slide-11" data-index="10">
+    <div class="slide-inner">
+      <div class="slide-header">
+        <div class="section-label silver">Alternative Protocols</div>
+        <h2 style="color:var(--white);">Know Your Options.<br>Choose Your Weapon.</h2>
+        <p class="slide-subtitle">The Chatham House Rule is not the only tool in the arsenal. Each protocol serves a different operational need.</p>
+      </div>
+      <div class="grid-4" style="margin-bottom:28px;">
+        <div class="dossier">
+          <div class="dossier-label" style="color:var(--red-light);">Maximum Security</div>
+          <h3 style="font-size:18px;">Off the Record</h3>
+          <p>Nothing can be shared. The conversation never happened. Used in the most sensitive contexts: legal negotiations, classified briefings, crisis management.</p>
+          <div style="margin-top:12px;">
+            <span class="status-badge red"><span class="dot"></span>No Sharing</span>
+          </div>
+        </div>
+        <div class="dossier">
+          <div class="dossier-label" style="color:var(--gold);">Standard Protocol</div>
+          <h3 style="font-size:18px;">Chatham House</h3>
+          <p>Information flows freely. Identity is protected. The gold standard for executive retreats, policy forums, and peer-to-peer exchanges.</p>
+          <div style="margin-top:12px;">
+            <span class="status-badge gold"><span class="dot"></span>Share Intel Only</span>
+          </div>
+        </div>
+        <div class="dossier">
+          <div class="dossier-label" style="color:var(--blue-intel);">Partial Cover</div>
+          <h3 style="font-size:18px;">On Background</h3>
+          <p>Information can be shared with vague attribution: "A senior government official said..." Common in journalism. Less protection than Chatham House.</p>
+          <div style="margin-top:12px;">
+            <span class="status-badge gold"><span class="dot"></span>Vague Attribution</span>
+          </div>
+        </div>
+        <div class="dossier">
+          <div class="dossier-label" style="color:var(--green-confirm);">Full Disclosure</div>
+          <h3 style="font-size:18px;">On the Record</h3>
+          <p>Everything can be shared and attributed. Full transparency. The default state of public discourse. No protection, no anonymity.</p>
+          <div style="margin-top:12px;">
+            <span class="status-badge green"><span class="dot"></span>Full Attribution</span>
+          </div>
+        </div>
+      </div>
+      <div class="intel-quote" style="max-width:800px;margin:0 auto;">
+        <p>The best conveners don't default to one protocol. They choose the right level of protection for each segment of the conversation. A morning keynote might be on the record. An afternoon roundtable under Chatham House. A private dinner off the record entirely.</p>
+        <span class="attribution">&mdash; Best Practice Advisory</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════════════════════
+       SLIDE 12: CLOSING / MISSION COMPLETE
+  ═══════════════════════════════════════════════════════════════════════ -->
+  <section class="slide" id="slide-12" data-index="11" role="region" aria-label="Mission Complete">
+    <div class="accent-ring r1" style="width:600px;height:600px;top:-200px;right:-150px;border-color:rgba(201,168,76,0.06);border-radius:50%;position:absolute;pointer-events:none;"></div>
+    <div class="accent-ring r2" style="width:400px;height:400px;bottom:-120px;left:-100px;border-color:rgba(201,168,76,0.05);border-radius:50%;position:absolute;pointer-events:none;"></div>
+    <div class="slide-inner" style="display:flex;flex-direction:column;align-items:center;text-align:center;position:relative;z-index:1;">
+      <div class="gun-barrel small">
+        <div class="crosshair"></div>
+        <div class="inner-dot"></div>
+      </div>
+      <div class="classified-stamp" style="margin-bottom:24px;">Mission Complete</div>
+      <div class="section-label">Operation: Chatham</div>
+      <div class="rule centered wide"></div>
+      <h2>Share What Was Said.<br>Protect Who Said It.</h2>
+      <p class="closing-tagline">
+        The most powerful conversations happen when people speak without fear of attribution. The Chatham House Rule makes that possible. Deploy it wisely.
+      </p>
+      <div class="intel-quote" style="max-width:600px;margin-bottom:32px;">
+        <p>In a world of radical transparency, the ability to create protected spaces for honest discourse is not a luxury — it is a strategic necessity.</p>
+        <span class="attribution">&mdash; Operational Doctrine, Final Note</span>
+      </div>
+      <a href="mailto:tyler@vspartners.us" class="closing-cta">Request a Briefing</a>
+      <p style="font-size:14px;color:rgba(240,236,228,0.4);margin-bottom:48px;">Questions? <a href="mailto:tyler@vspartners.us" style="color:rgba(240,236,228,0.4);text-decoration:none;border-bottom:1px solid rgba(240,236,228,0.2);transition:color 0.2s,border-color 0.2s;">tyler@vspartners.us</a></p>
+      <div style="width:40px;height:1px;background:rgba(240,236,228,0.1);margin-bottom:16px;"></div>
+      <p class="footer-wordmark">Victory Square Partners &mdash; Operation: Chatham</p>
+    </div>
+  </section>
+
+  <!-- ─── JavaScript ────────────────────────────────────────────────────── -->
+  <script>
+    (function () {
+      'use strict';
+
+      /* ── Collect all slides ────────────────────────────────────────── */
+      const slides = Array.from(document.querySelectorAll('.slide'));
+      const dots   = Array.from(document.querySelectorAll('.nav-dot'));
+
+      /* ── IntersectionObserver for fade-in ──────────────────────────── */
+      const slideObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('visible');
+              const idx = parseInt(entry.target.dataset.index, 10);
+              updateDots(idx);
+              if (entry.target.id === 'slide-3') {
+                animateTimeline();
+              }
+            }
+          });
+        },
+        { threshold: 0.25 }
+      );
+
+      slides.forEach((s) => slideObserver.observe(s));
+
+      /* ── Nav dots: update active state ────────────────────────────── */
+      function updateDots(activeIdx) {
+        dots.forEach((d, i) => {
+          d.classList.toggle('active', i === activeIdx);
+        });
+      }
+
+      /* ── Nav dots: click to scroll ─────────────────────────────────── */
+      dots.forEach((dot) => {
+        dot.addEventListener('click', () => {
+          const target = parseInt(dot.dataset.target, 10);
+          if (slides[target]) {
+            slides[target].scrollIntoView({ behavior: 'smooth' });
+          }
+        });
+      });
+
+      /* ── Keyboard navigation ────────────────────────────────────────── */
+      function getCurrentSlideIndex() {
+        let closest = 0;
+        let minDist = Infinity;
+        slides.forEach((s, i) => {
+          const dist = Math.abs(s.getBoundingClientRect().top);
+          if (dist < minDist) {
+            minDist = dist;
+            closest = i;
+          }
+        });
+        return closest;
+      }
+
+      document.addEventListener('keydown', (e) => {
+        const idx = getCurrentSlideIndex();
+        if (e.key === 'ArrowDown' || e.key === 'ArrowRight' || e.key === 'PageDown') {
+          e.preventDefault();
+          const next = Math.min(idx + 1, slides.length - 1);
+          slides[next].scrollIntoView({ behavior: 'smooth' });
+        } else if (e.key === 'ArrowUp' || e.key === 'ArrowLeft' || e.key === 'PageUp') {
+          e.preventDefault();
+          const prev = Math.max(idx - 1, 0);
+          slides[prev].scrollIntoView({ behavior: 'smooth' });
+        }
+      });
+
+      /* ── Timeline animation (slide 3) ──────────────────────────────── */
+      function animateTimeline() {
+        const items = document.querySelectorAll('.timeline-item');
+        items.forEach((item, i) => {
+          setTimeout(() => {
+            item.classList.add('ti-visible');
+          }, i * 120);
+        });
+      }
+
+      /* ── Make first slide visible immediately ──────────────────────── */
+      if (slides[0]) {
+        slides[0].classList.add('visible');
+      }
+
+      /* ── Particle System (gold dust) ───────────────────────────────── */
+      const canvas = document.getElementById('particles-canvas');
+      const ctx = canvas.getContext('2d');
+      let particles = [];
+      let animFrame;
+
+      function resizeCanvas() {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+      }
+
+      resizeCanvas();
+      window.addEventListener('resize', resizeCanvas);
+
+      function createParticle() {
+        return {
+          x: Math.random() * canvas.width,
+          y: Math.random() * canvas.height,
+          size: Math.random() * 1.5 + 0.3,
+          speedX: (Math.random() - 0.5) * 0.15,
+          speedY: (Math.random() - 0.5) * 0.15,
+          opacity: Math.random() * 0.25 + 0.05,
+          pulse: Math.random() * Math.PI * 2,
+          pulseSpeed: Math.random() * 0.008 + 0.002
+        };
+      }
+
+      // Initialize particles
+      const particleCount = Math.min(60, Math.floor(window.innerWidth / 25));
+      for (let i = 0; i < particleCount; i++) {
+        particles.push(createParticle());
+      }
+
+      function drawParticles() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+        particles.forEach((p) => {
+          p.x += p.speedX;
+          p.y += p.speedY;
+          p.pulse += p.pulseSpeed;
+
+          // Wrap around screen
+          if (p.x < 0) p.x = canvas.width;
+          if (p.x > canvas.width) p.x = 0;
+          if (p.y < 0) p.y = canvas.height;
+          if (p.y > canvas.height) p.y = 0;
+
+          const currentOpacity = p.opacity * (0.6 + Math.sin(p.pulse) * 0.4);
+
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(201, 168, 76, ${currentOpacity})`;
+          ctx.fill();
+
+          // Glow effect
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.size * 3, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(201, 168, 76, ${currentOpacity * 0.15})`;
+          ctx.fill();
+        });
+
+        // Draw connection lines between close particles
+        for (let i = 0; i < particles.length; i++) {
+          for (let j = i + 1; j < particles.length; j++) {
+            const dx = particles[i].x - particles[j].x;
+            const dy = particles[i].y - particles[j].y;
+            const dist = Math.sqrt(dx * dx + dy * dy);
+
+            if (dist < 120) {
+              const lineOpacity = (1 - dist / 120) * 0.06;
+              ctx.beginPath();
+              ctx.moveTo(particles[i].x, particles[i].y);
+              ctx.lineTo(particles[j].x, particles[j].y);
+              ctx.strokeStyle = `rgba(201, 168, 76, ${lineOpacity})`;
+              ctx.lineWidth = 0.5;
+              ctx.stroke();
+            }
+          }
+        }
+
+        animFrame = requestAnimationFrame(drawParticles);
+      }
+
+      drawParticles();
+
+      // Pause particles when page not visible
+      document.addEventListener('visibilitychange', () => {
+        if (document.hidden) {
+          cancelAnimationFrame(animFrame);
+        } else {
+          drawParticles();
+        }
+      });
+
+    })();
+  </script>
+</body>
+</html>
